@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es" data-title-es="Te invitaron a un espacio · Mimos" data-title-en="You have an invite · Cuddles" data-desc-es="Abre la invitación en la app." data-desc-en="Open the invite in the app.">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Te invitaron a un espacio · Mimos</title>
+<meta name="description" content="Abre la invitación en la app.">
+<meta name="theme-color" content="#F5F9FF">
+<meta property="og:title" content="Te invitaron a un espacio · Mimos">
+<meta property="og:description" content="Abre la invitación en la app.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta property="og:type" content="website">
+
+
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/Nunito_500Medium.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../assets/fonts/Fredoka_600SemiBold.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<script src="../assets/js/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main"><span lang="es">Saltar al contenido</span><span lang="en">Skip to content</span></a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../assets/img/icon.png" alt="" width="38" height="38"><span><span lang="es">Mimos</span><span lang="en">Cuddles</span></span></a>
+    <nav class="nav" aria-label="Principal">
+      <a class="" href="../privacy/"><span lang="es">Privacidad</span><span lang="en">Privacy</span></a><a class="hide-sm" href="../terms/"><span lang="es">Términos</span><span lang="en">Terms</span></a><a class="hide-sm" href="../support/"><span lang="es">Soporte</span><span lang="en">Support</span></a>
+      <div class="theme-toggle" role="group" aria-label="Tema / Theme">
+        <button type="button" data-set-theme="sky" aria-label="Celeste / Sky"><span></span></button>
+        <button type="button" data-set-theme="rose" aria-label="Rosa / Pink"><span></span></button>
+      </div>
+      <div class="lang-toggle" role="group" aria-label="Idioma / Language">
+        <button type="button" data-set-lang="es" aria-label="Español">ES</button>
+        <button type="button" data-set-lang="en" aria-label="English">EN</button>
+      </div>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="band">
+  <div class="wrap invite">
+    <img src="../assets/img/fox-gift.png" width="400" height="400" alt="">
+
+    <div id="invite" hidden>
+      <h1><span lang="es">Te invitaron a un espacio</span><span lang="en">You have an invite</span></h1>
+      <p class="invite-code" id="code"></p>
+      <p><a class="btn btn-primary" id="open" href="#"><span lang="es">Abrir en Mimos</span><span lang="en">Open in Cuddles</span></a></p>
+      <p class="invite-note"><span lang="es">¿Aún no tienes la app? Descárgala y vuelve a tocar este enlace, o escribe el código en <strong>Unirme con código</strong>.</span><span lang="en">Don't have the app yet? Download it and tap this link again, or enter the code under <strong>Join with code</strong>.</span></p>
+      <div class="invite-actions">
+        <a class="btn btn-soft" href="https://apps.apple.com/app/id6843092700"><span lang="es">Descargar en App Store</span><span lang="en">Download on the App Store</span></a>
+        <button type="button" class="btn btn-soft" id="copy"><span id="copy-idle"><span lang="es">Copiar código</span><span lang="en">Copy code</span></span><span id="copy-done" hidden><span lang="es">Copiado</span><span lang="en">Copied</span></span></button>
+      </div>
+      <p class="invite-note"><span lang="es">La invitación vence 30 minutos después de crearse. Solo para mayores de 18 años.</span><span lang="en">The invite expires 30 minutes after it was created. For adults 18 and over only.</span></p>
+    </div>
+
+    <div id="invalid">
+      <h1><span lang="es">Este enlace está incompleto</span><span lang="en">This link is incomplete</span></h1>
+      <p class="invite-note"><span lang="es">Pide a quien te invitó que lo comparta otra vez.</span><span lang="en">Ask whoever invited you to share it again.</span></p>
+      <p><a class="btn btn-primary" href="../"><span lang="es">Ir al inicio</span><span lang="en">Go home</span></a></p>
+    </div>
+  </div>
+</section>
+<script>
+(function () {
+  // Only a well-formed code is ever shown or put in the app link.
+  var match = /^(?:KP-?)?([A-Z0-9]{4})$/.exec((new URLSearchParams(location.search).get('c') || '').trim().toUpperCase());
+  if (!match) return;
+  var code = 'KP-' + match[1];
+  document.getElementById('code').textContent = code;
+  document.getElementById('open').href = 'cuddles://spaces/join?code=' + code;
+  document.getElementById('invite').hidden = false;
+  document.getElementById('invalid').hidden = true;
+  document.getElementById('copy').addEventListener('click', function () {
+    if (!navigator.clipboard) return;
+    navigator.clipboard.writeText(code).then(function () {
+      document.getElementById('copy-idle').hidden = true;
+      document.getElementById('copy-done').hidden = false;
+    }, function () { /* the code is on screen to copy by hand */ });
+  });
+})();
+</script>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <a class="brand" href="../"><img src="../assets/img/icon.png" alt="" width="32" height="32"><span><span lang="es">Mimos</span><span lang="en">Cuddles</span></span></a>
+      <p><span lang="es">Tareas, mimos y premios para tu espacio.</span><span lang="en">Tasks, treats and rewards for your space.</span></p>
+    </div>
+    <nav class="foot-links" aria-label="Legal"><a href="../privacy/"><span lang="es">Privacidad</span><span lang="en">Privacy</span></a><a href="../terms/"><span lang="es">Términos</span><span lang="en">Terms</span></a><a href="../guidelines/"><span lang="es">Normas de la comunidad</span><span lang="en">Community guidelines</span></a><a href="../child-safety/"><span lang="es">Seguridad infantil</span><span lang="en">Child safety</span></a><a href="../delete-account/"><span lang="es">Eliminar cuenta</span><span lang="en">Delete account</span></a><a href="../support/" aria-current="page"><span lang="es">Soporte</span><span lang="en">Support</span></a></nav>
+    <p class="copyright">© 2026 Vemy Tech. <span lang="es">Todos los derechos reservados.</span><span lang="en">All rights reserved.</span></p>
+  </div>
+</footer>
+</body>
+</html>

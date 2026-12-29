@@ -278,3 +278,12 @@ svg.i { color: var(--accent); }
 html:not([data-theme="rose"]) .theme-toggle [data-set-theme="sky"],
 html[data-theme="rose"] .theme-toggle [data-set-theme="rose"] { background: var(--accent-soft); }
 @media (max-width: 420px) { .nav a:not(.hide-sm) { display: none; } }
+
+/* ---------- Invitación (/i/) ---------- */
+.invite { max-width: 560px; text-align: center; }
+.invite > img { width: 180px; margin: 0 auto 12px; }
+.invite h1 { font-size: clamp(30px, 7vw, 40px); }
+.invite-code { margin: 18px 0 22px; font-family: Fredoka, sans-serif; font-size: 40px; letter-spacing: 5px; color: var(--accent-ink); }
+.invite-note { margin: 22px auto; max-width: 420px; color: var(--muted); }
+.invite-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+[hidden] { display: none !important; }
